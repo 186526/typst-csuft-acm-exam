@@ -1,0 +1,16 @@
+[package]
+name = "csuft-acm-exam"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["CSUFT ACM Programming Association"]
+license = "MIT"
+description = "中南林业科技大学 ACM 新生赛试题册与题解册排版模板"
+repository = "https://github.com/186526/typst-csuft-acm-exam"
+keywords = ["contest", "icpc", "exam", "problem-set"]
+categories = ["paper"]
+compiler = "0.15.0"
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"
