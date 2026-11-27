@@ -3,6 +3,21 @@
 #import "config.typ": book-config
 #import "text.typ": hei
 
+// 样例内容：接受字符串，也接受直接写出的三反引号代码块。
+// 后者让多行样例按原文排版，不必把整组数据挤成一行 \n。
+#let sample-text(body) = {
+  let text = if body == none {
+    ""
+  } else if type(body) == str {
+    body
+  } else if type(body) == content and body.func() == raw {
+    body.text
+  } else {
+    panic("sample-box 的内容只接受字符串或三反引号代码块")
+  }
+  if text == "" { " " } else { text }
+}
+
 // 样例表格（ICPC 经典双栏），标题做成贴在表格左上角的标签页。
 #let sample-box(input-content, output-content, title: none) = context {
   let theme = book-config.get().theme
@@ -24,8 +39,8 @@
           text(weight: "bold", size: 9.5pt, font: (theme.mono, theme.mono-fallback))[standard input],
           text(weight: "bold", size: 9.5pt, font: (theme.mono, theme.mono-fallback))[standard output],
         ),
-        raw(lang: "text", block: true, if input-content == "" { " " } else { input-content }),
-        raw(lang: "text", block: true, if output-content == "" { " " } else { output-content }),
+        raw(lang: "text", block: true, sample-text(input-content)),
+        raw(lang: "text", block: true, sample-text(output-content)),
       )
     ]
   ]
