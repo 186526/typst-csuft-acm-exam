@@ -18,15 +18,18 @@
 
     problem-list.update(list => list + ((id: id, name: name, location: loc),))
 
-    block(above: 0pt, below: 1.0em)[
+    block(above: 0pt, below: 1.4em)[
       #set par(first-line-indent: 0em, spacing: 0em, leading: 0.85em)
-      #hei(labels.problem + " " + id + ". " + name, size: 17pt, theme: theme)
-      #v(0.65em)
-      #text(size: 9pt, fill: theme.color-meta-text)[
-        #labels.time-limit：#time-limit #h(1.2em) #labels.memory-limit：#memory-limit
-      ]
-      #v(0.45em)
-      #line(length: 100%, stroke: 0.4pt + luma(210))
+      #stack(
+        dir: ttb,
+        hei(labels.problem + " " + id + ". " + name, size: 17pt, theme: theme),
+        v(10pt),
+        text(size: 9pt, fill: theme.color-meta-text)[
+          #labels.time-limit：#time-limit #h(1.4em) #labels.memory-limit：#memory-limit
+        ],
+        v(7pt),
+        line(length: 100%, stroke: 0.4pt + luma(210)),
+      )
     ]
   }
 

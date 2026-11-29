@@ -168,7 +168,7 @@
     #set par(first-line-indent: 0em, leading: 0.9em, spacing: 0.9em)
     #set text(font: theme.song)
 
-    #v(0.3fr)
+    #v(0.15fr)
 
     #if logo != none {
       if type(logo) == content {
@@ -176,7 +176,7 @@
       } else {
         image(logo, height: logo-height)
       }
-      v(0.55cm)
+      v(0.75cm)
     }
 
     #if plain-org != "" {
@@ -184,7 +184,7 @@
         #set par(leading: 0.7em)
         #text(size: 12.5pt, fill: luma(50))[#to-lines(org)]
       ]
-      v(0.55cm)
+      v(0.9cm)
     }
 
     #block(above: 0pt, below: 0pt)[
@@ -192,23 +192,23 @@
       #text(size: 19.5pt, weight: "bold")[#to-lines(title)]
     ]
 
-    #v(0.45cm)
+    #v(0.65cm)
     #text(size: 15pt, fill: luma(40))[#subtitle]
 
-    #v(0.75cm)
+    #v(0.85cm)
     #block(
       width: 74%,
       stroke: 0.6pt + theme.color-cover-border,
-      inset: (x: 18pt, y: 12pt),
+      inset: (x: 18pt, y: 10pt),
       radius: 2pt,
     )[
-      #set par(first-line-indent: 0em, spacing: 0.5em)
+      #set par(first-line-indent: 0em, spacing: 0.45em)
       #align(center)[#text(size: 12.5pt, weight: "bold")[#cover-heading]]
-      #v(0.35cm)
+      #v(0.3cm)
       #align(center)[
         #context {
           let problems = problem-list.final()
-          let row-gap = if problems.len() > 14 { 3.5pt } else { 5pt }
+          let row-gap = if problems.len() > 14 { 3pt } else { 4.2pt }
           table(
             columns: (1.1cm, auto),
             stroke: none,
@@ -233,10 +233,10 @@
     }
 
     #if date != "" {
-      v(0.35cm)
+      v(0.3cm)
       text(size: 10.5pt, fill: luma(60))[#date]
     }
-    #v(0.25fr)
+    #v(0.15fr)
   ]
 
   pagebreak()
