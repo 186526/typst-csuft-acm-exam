@@ -162,10 +162,13 @@
     cjk-latin-spacing: none,
   )
 
-  // --- 封面 ---
-  align(center)[
-    #set par(first-line-indent: 0em, leading: 0.9em, spacing: 0.9em)
+  // --- 封面（严格单页，参照正式赛题面册风格）---
+  block(width: 100%, height: 100%, breakable: false)[
+    #set align(center)
+    #set par(first-line-indent: 0em, leading: 0.85em, spacing: 0.85em)
     #set text(font: theme.song)
+
+    #v(0.2fr)
 
     #if logo != none {
       if type(logo) == content {
@@ -173,62 +176,64 @@
       } else {
         image(logo, height: logo-height)
       }
-      v(0.5cm)
-    } else {
-      v(1.25cm)
+      v(0.75cm)
     }
+
     #block(above: 0pt, below: 0pt)[
-      #set par(leading: 0.7em)
-      #text(size: 15.5pt, weight: "bold")[#to-lines(org)]
+      #set par(leading: 0.8em)
+      #text(size: 19pt, weight: "bold")[#to-lines(title)]
     ]
 
-    #v(if logo != none { 0.7cm } else { 0.95cm })
-    #block(above: 0pt, below: 0pt)[
-      #set par(leading: 0.65em)
-      #text(size: 20pt, weight: "bold")[#to-lines(title)]
-    ]
+    #v(0.45cm)
+    #text(size: 14.5pt, weight: "bold")[#subtitle]
 
-    #v(if logo != none { 0.5cm } else { 0.6cm })
-    #text(size: 18pt)[#subtitle]
-
-    #v(if logo != none { 0.6cm } else { 0.85cm })
-    #block(
-      width: 74%,
-      stroke: 0.6pt + theme.color-cover-border,
-      inset: (x: 16pt, y: 10pt),
-      radius: 2pt,
-    )[
-      #set par(first-line-indent: 0em, spacing: 0.45em)
-      #align(center)[#text(size: 13pt, weight: "bold")[#cover-heading]]
-      #v(0.35cm)
-      #align(center)[
-        #context {
-          let problems = problem-list.final()
-          table(
-            columns: (1.1cm, auto),
-            stroke: none,
-            align: (center + horizon, left + horizon),
-            row-gutter: 4pt,
-            ..problems.map(p => (
-              link(p.location, text(weight: "bold", size: 10.5pt)[#p.id]),
-              link(p.location, text(size: 10.5pt)[#p.name]),
-            )).flatten(),
-          )
-        }
+    #if plain-org != "" {
+      v(0.45cm)
+      block(above: 0pt, below: 0pt)[
+        #set par(leading: 0.7em)
+        #text(size: 11pt, fill: luma(55))[#to-lines(org)]
       ]
-    ]
+    }
 
-    #v(if logo != none { 0.45cm } else { 0.75cm })
+    #if date != "" {
+      v(0.35cm)
+      text(size: 11pt, fill: luma(55))[#date]
+    }
+
+    #v(0.85cm)
+    #text(size: 12pt, weight: "bold")[#cover-heading]
+    #v(0.25cm)
+    #context {
+      let problems = problem-list.final()
+      let row-inset = if problems.len() > 14 { 3.5pt } else { 4.5pt }
+      table(
+        columns: (2.0cm, auto),
+        stroke: (x, y) => (
+          top: if y == 0 { 1.1pt + black } else if y == 1 { 0.7pt + black } else { 0.35pt + luma(160) },
+          bottom: if y == problems.len() { 1.1pt + black } else { none },
+        ),
+        align: (center + horizon, center + horizon),
+        inset: (x: 16pt, y: row-inset),
+        table.header(
+          text(weight: "bold", size: 10.5pt)[题号],
+          text(weight: "bold", size: 10.5pt)[题目名],
+        ),
+        ..problems.map(p => (
+          link(p.location, text(size: 10.5pt)[#p.id]),
+          link(p.location, text(size: 10.5pt)[#p.name]),
+        )).flatten(),
+      )
+    }
+
+    #v(1fr)
     #context {
       let total-pages = counter(page).final().at(0)
       let count = problem-list.final().len()
-      text(size: 11pt)[
+      text(size: 10pt, fill: luma(70))[
         #if cover-note == auto { (labels.cover-count)(count, total-pages) } else { cover-note }
       ]
     }
-
-    #v(if logo != none { 0.25cm } else { 0.45cm })
-    #text(size: 11pt)[#date]
+    #v(0.2fr)
   ]
 
   pagebreak()
