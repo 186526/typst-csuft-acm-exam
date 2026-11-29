@@ -169,8 +169,8 @@
             align: (center + horizon, left + horizon),
             row-gutter: 5.5pt,
             ..problems.map(p => (
-              text(weight: "bold", size: 10.5pt)[#p.id],
-              text(size: 10.5pt)[#p.name],
+              link(p.location, text(weight: "bold", size: 10.5pt)[#p.id]),
+              link(p.location, text(size: 10.5pt)[#p.name]),
             )).flatten(),
           )
         }

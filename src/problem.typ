@@ -6,15 +6,17 @@
 // 一题的环境。id 与 name 会同时写入封面题目列表，不必在文档入口重复登记。
 // 时限与内存默认取 exam() 的设置，个别题目直接覆盖即可。
 #let problem(id: "A", name: "", time-limit: auto, memory-limit: auto, body) = {
-  problem-list.update(list => list + ((id: id, name: name),))
   pagebreak(weak: true)
 
   context {
+    let loc = here()
     let config = book-config.get()
     let theme = config.theme
     let labels = config.labels
     let time-limit = if time-limit == auto { config.time-limit } else { time-limit }
     let memory-limit = if memory-limit == auto { config.memory-limit } else { memory-limit }
+
+    problem-list.update(list => list + ((id: id, name: name, location: loc),))
 
     block(above: 0pt, below: 1.6em)[
       #set par(first-line-indent: 0em, spacing: 0.9em, leading: 0.9em)
