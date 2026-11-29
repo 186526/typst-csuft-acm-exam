@@ -48,6 +48,8 @@
   location: "",
   date: "",
   short-date: "",
+  logo: none,
+  logo-height: 2.2cm,
   cover-heading: "题目列表",
   cover-note: auto,
   time-limit: "1.0s",
@@ -64,6 +66,30 @@
   }
   let (ctypset, cjk) = make-ctyp(theme)
 
+  // 将可能包含手动换行的字符串/数组规范为单行纯文本（用于 PDF 元数据与页眉）
+  // 以及多行居中内容（用于封面展示）。
+  let to-plain(val, sep: "") = {
+    if type(val) == array {
+      val.join(sep)
+    } else if type(val) == str {
+      val.replace("\n", sep)
+    } else {
+      ""
+    }
+  }
+  let to-lines(val) = {
+    if type(val) == array {
+      val.join(linebreak())
+    } else if type(val) == str {
+      val.split("\n").join(linebreak())
+    } else {
+      val
+    }
+  }
+
+  let plain-title = to-plain(title, sep: "")
+  let plain-org = to-plain(org, sep: " ")
+
   book-config.update(cfg => (
     theme: theme,
     labels: labels,
@@ -71,7 +97,7 @@
     memory-limit: memory-limit,
   ))
 
-  set document(title: title + " - " + subtitle, author: org)
+  set document(title: plain-title + " - " + subtitle, author: plain-org)
 
   set page(
     paper: "a4",
@@ -81,7 +107,7 @@
         block(width: 100%)[
           #set par(first-line-indent: 0em, spacing: 0em, leading: 1em)
           #align(center)[
-            #hei(title + " - " + subtitle, size: 10.5pt, weight: "regular", theme: theme)
+            #hei(plain-title + " - " + subtitle, size: 10.5pt, weight: "regular", theme: theme)
             #linebreak()
             #hei(location + "，" + short-date, size: 10.5pt, weight: "regular", theme: theme)
           ]
@@ -138,36 +164,51 @@
 
   // --- 封面 ---
   align(center)[
-    #set par(first-line-indent: 0em, leading: 1.15em, spacing: 1.15em)
+    #set par(first-line-indent: 0em, leading: 0.9em, spacing: 0.9em)
     #set text(font: theme.song)
 
-    #v(1.25cm)
-    #text(size: 18pt, weight: "bold")[#org]
+    #if logo != none {
+      if type(logo) == content {
+        logo
+      } else {
+        image(logo, height: logo-height)
+      }
+      v(0.5cm)
+    } else {
+      v(1.25cm)
+    }
+    #block(above: 0pt, below: 0pt)[
+      #set par(leading: 0.7em)
+      #text(size: 15.5pt, weight: "bold")[#to-lines(org)]
+    ]
 
-    #v(0.95cm)
-    #text(size: 21pt, weight: "bold")[#title]
+    #v(if logo != none { 0.7cm } else { 0.95cm })
+    #block(above: 0pt, below: 0pt)[
+      #set par(leading: 0.65em)
+      #text(size: 20pt, weight: "bold")[#to-lines(title)]
+    ]
 
-    #v(0.6cm)
-    #text(size: 20pt)[#subtitle]
+    #v(if logo != none { 0.5cm } else { 0.6cm })
+    #text(size: 18pt)[#subtitle]
 
-    #v(0.9cm)
+    #v(if logo != none { 0.6cm } else { 0.85cm })
     #block(
-      width: 64%,
+      width: 74%,
       stroke: 0.6pt + theme.color-cover-border,
-      inset: (x: 18pt, y: 11pt),
+      inset: (x: 16pt, y: 10pt),
       radius: 2pt,
     )[
-      #set par(first-line-indent: 0em, spacing: 0.5em)
+      #set par(first-line-indent: 0em, spacing: 0.45em)
       #align(center)[#text(size: 13pt, weight: "bold")[#cover-heading]]
-      #v(0.4cm)
+      #v(0.35cm)
       #align(center)[
         #context {
           let problems = problem-list.final()
           table(
-            columns: (1.2cm, auto),
+            columns: (1.1cm, auto),
             stroke: none,
             align: (center + horizon, left + horizon),
-            row-gutter: 5.5pt,
+            row-gutter: 4pt,
             ..problems.map(p => (
               link(p.location, text(weight: "bold", size: 10.5pt)[#p.id]),
               link(p.location, text(size: 10.5pt)[#p.name]),
@@ -177,7 +218,7 @@
       ]
     ]
 
-    #v(0.8cm)
+    #v(if logo != none { 0.45cm } else { 0.75cm })
     #context {
       let total-pages = counter(page).final().at(0)
       let count = problem-list.final().len()
@@ -186,7 +227,7 @@
       ]
     }
 
-    #v(0.5cm)
+    #v(if logo != none { 0.25cm } else { 0.45cm })
     #text(size: 11pt)[#date]
   ]
 
