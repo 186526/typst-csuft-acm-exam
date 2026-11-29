@@ -18,22 +18,15 @@
 
     problem-list.update(list => list + ((id: id, name: name, location: loc),))
 
-    block(above: 0pt, below: 1.6em)[
-      #set par(first-line-indent: 0em, spacing: 0.9em, leading: 0.9em)
-      #grid(
-        columns: (1fr, auto),
-        align: (left + horizon, right + horizon),
-        hei(labels.problem + " " + id + ". " + name, size: 17pt, theme: theme),
-        box(
-          stroke: 0.5pt + theme.color-meta-border,
-          radius: 2pt,
-          inset: (x: 7pt, y: 3.5pt),
-          fill: theme.color-fill,
-          text(size: 8.5pt, fill: theme.color-meta-text, font: (theme.mono, theme.mono-fallback))[
-            #labels.time-limit #time-limit ｜ #labels.memory-limit #memory-limit
-          ],
-        ),
-      )
+    block(above: 0pt, below: 1.0em)[
+      #set par(first-line-indent: 0em, spacing: 0em, leading: 0.85em)
+      #hei(labels.problem + " " + id + ". " + name, size: 17pt, theme: theme)
+      #v(0.65em)
+      #text(size: 9pt, fill: theme.color-meta-text)[
+        #labels.time-limit：#time-limit #h(1.2em) #labels.memory-limit：#memory-limit
+      ]
+      #v(0.45em)
+      #line(length: 100%, stroke: 0.4pt + luma(210))
     ]
   }
 
