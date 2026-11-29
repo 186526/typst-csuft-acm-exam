@@ -24,7 +24,7 @@
   block(above: 1.9em, below: 0.7em)[
     #set par(first-line-indent: 0em, spacing: 0.9em)
     #if title != none {
-      block(above: 0pt, below: 0.85em)[
+      block(above: 0pt, below: 0.85em, sticky: true)[
         #hei(title, size: 11.5pt, theme: theme)
       ]
     }
